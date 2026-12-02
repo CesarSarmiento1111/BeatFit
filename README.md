@@ -3,16 +3,16 @@
 ### Team members
 
 - Julio Cesar Albadan Sarmiento 
-- 
-- 
-- 
+- Alejandro Argüello Muñoz
+- Angie Gabriela Mesa Cardenas
+- Juan Camilo Páez Guaspud 
 
 ## Software System
 ### Name
 - BeatFit
 
 ### Description
-- FitBeat es una plataforma fitness que acompaña el entrenamiento con música de una biblioteca configurada en el servidor. El reproductor obtiene su catálogo automáticamente y adapta la siguiente canción a la frecuencia cardíaca simulada. No requiere cuenta ni conexión con Spotify.
+- BeatFit es una plataforma fitness que acompaña el entrenamiento con música de una biblioteca configurada en el servidor. El reproductor obtiene su catálogo automáticamente y adapta la siguiente canción a la frecuencia cardíaca simulada. No requiere cuenta ni conexión con Spotify.
 
 
 ## Instructions for deploying the software system locally.
@@ -22,7 +22,7 @@
 
 ### Paso a paso:
 1. Clonar el repositorio y configurar variables de entorno
-Crear un archivo `.env` en la raíz a partir de `.env.example`. Las variables de Spotify son opcionales para el reproductor local.
+Crear un archivo `.env` en la raíz a partir de `.env.example`. 
 
 2. Levantar todos los servicios con el comando: docker-compose up --build
 
