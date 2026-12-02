@@ -1,4 +1,4 @@
-const DEFAULT_WS_API_URL = "ws://localhost:8081";
+const DEFAULT_WS_API_URL = `ws://${window.location.hostname}:8081`;
 const WS_API_URL = (import.meta.env.VITE_WS_API_URL || DEFAULT_WS_API_URL).replace(/\/$/, "");
 
 const PLAYER_ACTIONS = new Set(["play", "pause", "next", "previous"]);

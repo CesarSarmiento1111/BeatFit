@@ -1,4 +1,4 @@
-const DEFAULT_MUSIC_API_URL = "http://localhost:8081";
+const DEFAULT_MUSIC_API_URL = `http://${window.location.hostname}:8081`;
 
 export const MUSIC_API_URL = (
   import.meta.env.VITE_MUSIC_API_URL || DEFAULT_MUSIC_API_URL

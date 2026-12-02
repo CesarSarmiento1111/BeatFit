@@ -39,6 +39,7 @@ services:
       SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
       REDIRECT_URI: ${REDIRECT_URI}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
     depends_on:
       postgres_db:
         condition: service_healthy
@@ -195,7 +196,7 @@ services:
     environment:
       PORT: "8081"
       FITBEAT_MUSIC_DIR: /music
-      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       COUCHDB_ADDR: "${COUCHDB_USER:-admin}:${COUCHDB_PASSWORD:-secret}@couchdb:5984"
       EVENTS_ENABLED: "true"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672/"
@@ -215,10 +216,6 @@ services:
     container_name: fitbeat_frontend
     ports:
       - "5173:5173"
-    environment:
-      VITE_AUTH_API_URL: http://localhost:8000
-      VITE_MUSIC_API_URL: http://localhost:8081
-      VITE_WS_API_URL: ws://localhost:8081
     volumes:
       - ./frontend:/app
       - /app/node_modules

@@ -16,7 +16,7 @@ function DashboardPage() {
         <div className="welcome-section">
           <div className="brand-section dashboard-brand">
             <div className="fitbeat-logo">
-              <img src={logoImage} alt="FitBeat" className="fitbeat-logo-img" />
+              <img src={logoImage} alt="BeatFit" className="fitbeat-logo-img" />
             </div>
             <h1>BeatFit</h1>
           </div>

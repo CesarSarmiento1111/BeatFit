@@ -71,12 +71,12 @@ function TrainingTypeSelectionPage() {
         <button
           type="button"
           className="ghost-btn back-btn"
-          onClick={handleBackToTraining}
+          onClick={() => trainingSession.isTrial ? navigate("/") : handleBackToTraining()}
         >
           ← Atrás
         </button>
-        <button type="button" className="ghost-btn" onClick={logout}>
-          Cerrar sesión
+        <button type="button" className="ghost-btn" onClick={() => trainingSession.isTrial ? navigate("/") : logout()}>
+          {trainingSession.isTrial ? "Salir de la prueba" : "Cerrar sesión"}
         </button>
       </header>
 

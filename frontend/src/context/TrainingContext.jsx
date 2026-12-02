@@ -7,6 +7,9 @@ const TrainingContext = createContext();
 
 const EMPTY_SESSION = {
   mode: null,
+  isTrial: false,
+  trialSongsCompleted: 0,
+  trialLimitReached: false,
   trainingType: null,
   startedAtMs: null,
   startedAt: null,
@@ -32,8 +35,28 @@ export function TrainingProvider({ children }) {
     return next;
   }, []);
 
-  const setTrainingMode = useCallback((mode) => {
-    updateSession(() => ({ ...EMPTY_SESSION, mode }));
+  const setTrainingMode = useCallback((mode, isTrial = false, resetTrial = false) => {
+    updateSession((current) => ({
+      ...EMPTY_SESSION,
+      mode,
+      isTrial: Boolean(isTrial),
+      trialSongsCompleted: isTrial && current.isTrial && !resetTrial ? current.trialSongsCompleted : 0,
+      trialLimitReached: isTrial && current.isTrial && !resetTrial ? current.trialLimitReached : false
+    }));
+  }, [updateSession]);
+
+  const countTrialSong = useCallback(() => {
+    let limitReached = false;
+    updateSession((current) => {
+      if (!current.isTrial || current.trialLimitReached) {
+        limitReached = Boolean(current.trialLimitReached);
+        return current;
+      }
+      const trialSongsCompleted = current.trialSongsCompleted + 1;
+      limitReached = trialSongsCompleted >= 5;
+      return { ...current, trialSongsCompleted, trialLimitReached: limitReached };
+    });
+    return limitReached;
   }, [updateSession]);
 
   const startTrainingSession = useCallback((trainingType) => {
@@ -41,12 +64,17 @@ export function TrainingProvider({ children }) {
       if (current.trainingType === trainingType && current.startedAtMs != null && !current.completion) {
         return current;
       }
-      return createTrainingSession({
-        mode: current.mode,
-        trainingType,
-        startedAtMs: performance.now(),
-        startedAt: new Date().toISOString()
-      });
+      return {
+        ...createTrainingSession({
+          mode: current.mode,
+          trainingType,
+          startedAtMs: performance.now(),
+          startedAt: new Date().toISOString()
+        }),
+        isTrial: current.isTrial,
+        trialSongsCompleted: current.trialSongsCompleted,
+        trialLimitReached: current.trialLimitReached
+      };
     });
   }, [updateSession]);
 
@@ -123,7 +151,13 @@ export function TrainingProvider({ children }) {
   }, [updateSession]);
 
   const resetTrainingRun = useCallback(() => {
-    updateSession((current) => ({ ...EMPTY_SESSION, mode: current.mode }));
+    updateSession((current) => ({
+      ...EMPTY_SESSION,
+      mode: current.mode,
+      isTrial: current.isTrial,
+      trialSongsCompleted: current.trialSongsCompleted,
+      trialLimitReached: current.trialLimitReached
+    }));
   }, [updateSession]);
 
   const completeTrainingSession = useCallback(() => {
@@ -156,6 +190,7 @@ export function TrainingProvider({ children }) {
     <TrainingContext.Provider value={{
       trainingSession,
       setTrainingMode,
+      countTrialSong,
       startTrainingSession,
       setEngineSessionId,
       recordHeartRate,

@@ -1291,6 +1291,15 @@ small {
 .terms-modal-copy strong { color: var(--white-pure); }
 .terms-modal-close { position: absolute; top: .8rem; right: .9rem; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.04); color: var(--text-light); font-size: 1.5rem; cursor: pointer; }
 .terms-modal-accept { width: 100%; margin-top: .5rem; }
+.trial-entry-btn { width: 100%; padding: .9rem 1rem; border: 1px solid var(--border-green-light); border-radius: 12px; background: rgba(70,188,15,.1); color: var(--green-light); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.trial-entry-btn:hover { background: rgba(70,188,15,.18); transform: translateY(-1px); }
+.trial-entry-note { margin-top: -.55rem; color: var(--text-muted); text-align: center; font-size: .76rem; }
+.trial-prompt { text-align: center; }
+.trial-prompt h2 { margin-right: 0; }
+.trial-prompt .terms-modal-copy { margin: 1rem 0; }
+.trial-continue-btn { width: 100%; margin-top: .85rem; padding: .8rem 1rem; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(255,255,255,.04); color: var(--text-light); font: inherit; font-weight: 600; cursor: pointer; }
+.trial-continue-btn:hover { background: rgba(255,255,255,.09); }
+.trial-song-counter { margin: -.5rem auto 1rem; color: var(--text-muted); text-align: center; font-size: .78rem; }
 
 /* Wearable-only signal history */
 .manual-player-grid { grid-template-columns: minmax(0, 700px); justify-content: center; }

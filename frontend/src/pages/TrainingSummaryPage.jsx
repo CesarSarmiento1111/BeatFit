@@ -9,14 +9,14 @@ function TrainingSummaryPage() {
   const summary = trainingSession.completion;
 
   useEffect(() => {
-    if (!summary) navigate("/dashboard", { replace: true });
-  }, [navigate, summary]);
+    if (!summary) navigate(trainingSession.isTrial ? "/" : "/dashboard", { replace: true });
+  }, [navigate, summary, trainingSession.isTrial]);
 
   if (!summary) return null;
 
   const handleDashboard = () => {
     clearTrainingSession();
-    navigate("/dashboard", { replace: true });
+    navigate(trainingSession.isTrial ? "/" : "/dashboard", { replace: true });
   };
 
   return (
@@ -44,8 +44,8 @@ function TrainingSummaryPage() {
           ) : <p className="summary-insufficient">No hubo suficientes mediciones de la simulación para calcular los valores de frecuencia cardíaca.</p>
         ) : null}
 
-        <p className="summary-invitation">Cada sesión cuenta. Vuelve a FitBeat cuando quieras seguir entrenando.</p>
-        <button type="button" className="primary-btn summary-dashboard-btn" onClick={handleDashboard}>Volver al dashboard</button>
+        <p className="summary-invitation">Cada sesión cuenta. Vuelve a BeatFit cuando quieras seguir entrenando.</p>
+        <button type="button" className="primary-btn summary-dashboard-btn" onClick={handleDashboard}>{trainingSession.isTrial ? "Crear cuenta gratis" : "Volver al dashboard"}</button>
       </section>
     </main>
   );

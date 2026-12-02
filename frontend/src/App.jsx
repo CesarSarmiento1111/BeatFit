@@ -39,7 +39,7 @@ function App() {
         <Route
           path="/training"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowTrial>
               <TrainingPage />
             </ProtectedRoute>
           }
@@ -49,7 +49,7 @@ function App() {
         <Route
           path="/training/select-type"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowTrial>
               <TrainingTypeSelectionPage />
             </ProtectedRoute>
           }
@@ -59,7 +59,7 @@ function App() {
         <Route
           path="/training/play/:trainingType"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowTrial>
               <TrainingPlayPage />
             </ProtectedRoute>
           }
@@ -68,7 +68,7 @@ function App() {
         <Route
           path="/training/summary"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowTrial>
               <TrainingSummaryPage />
             </ProtectedRoute>
           }

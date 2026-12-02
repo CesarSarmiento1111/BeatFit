@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useTraining } from "../context/TrainingContext";
 import { validateAuthForm } from "../utils/validators";
 import logoImage from "../../assets/logo.png";
 
@@ -30,6 +31,7 @@ function AuthPage() {
   const [termsOpen, setTermsOpen] = useState(false);
   const termsDialogRef = useRef(null);
   const { login, register } = useAuth();
+  const { setTrainingMode } = useTraining();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -60,6 +62,11 @@ function AuthPage() {
   function updateField(event) {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function startTrial() {
+    setTrainingMode(null, true, true);
+    navigate("/training");
   }
 
   async function handleSubmit(event) {
@@ -95,10 +102,10 @@ function AuthPage() {
     <main className="auth-layout">
       <section className="brand-section">
         <div className="fitbeat-logo">
-          <img src={logoImage} alt="FitBeat Logo" className="fitbeat-logo-img" />
+          <img src={logoImage} alt="BeatFit Logo" className="fitbeat-logo-img" />
         </div>
 
-        <h1>{mode === "login" ? "BeatFit" : "FitBeat"}</h1>
+        <h1>BeatFit</h1>
         <p>Entrena con ritmo. Supera tus limites.</p>
       </section>
 
@@ -181,6 +188,11 @@ function AuthPage() {
                 </a>
               </div>
             </div>
+
+            <button type="button" className="trial-entry-btn" onClick={startTrial}>
+              Probar BeatFit sin registrarme
+            </button>
+            <p className="trial-entry-note">Prueba el entrenamiento y escucha hasta 5 canciones.</p>
           </form>
         ) : (
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -286,6 +298,11 @@ function AuthPage() {
               {isSubmitting ? "Procesando..." : "Crear Cuenta"}
             </button>
 
+            <button type="button" className="trial-entry-btn" onClick={startTrial}>
+              Probar BeatFit sin registrarme
+            </button>
+            <p className="trial-entry-note">Prueba el entrenamiento y escucha hasta 5 canciones.</p>
+
             <div className="signup-prompt">
               Ya tienes una cuenta?{" "}
               <a
@@ -306,12 +323,12 @@ function AuthPage() {
         <div className="terms-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTermsOpen(false); }}>
           <section className="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" tabIndex={-1} ref={termsDialogRef}>
             <button type="button" className="terms-modal-close" aria-label="Cerrar términos" onClick={() => setTermsOpen(false)}>×</button>
-            <span className="section-eyebrow">FITBEAT · PROTOTIPO · VERSIÓN {TERMS_VERSION}</span>
+            <span className="section-eyebrow">BEATFIT · PROTOTIPO · VERSIÓN {TERMS_VERSION}</span>
             <h2 id="terms-title">Términos y tratamiento de datos</h2>
             <div className="terms-modal-copy">
-              <p>Los datos personales que proporciones al registrarte se tratarán para crear tu cuenta y permitir el funcionamiento de FitBeat y sus funcionalidades.</p>
+              <p>Los datos personales que proporciones al registrarte se tratarán para crear tu cuenta y permitir el funcionamiento de BeatFit y sus funcionalidades.</p>
               <p>El tratamiento debe ajustarse a la Ley 1581 de 2012, al régimen general de protección de datos personales en Colombia y a las disposiciones aplicables sobre Habeas Data. Según esa normativa, puedes solicitar conocer, actualizar y rectificar tus datos, conocer el uso que se les ha dado y ejercer los demás derechos aplicables, incluidos los de presentar consultas o reclamos y solicitar la revocación o supresión cuando corresponda.</p>
-              <p><strong>FitBeat es un prototipo.</strong> Este texto es informativo y no reemplaza una política de privacidad. Antes de un despliegue real, el responsable debe definir y publicar la política aplicable y ajustar el tratamiento a las reglas vigentes.</p>
+              <p><strong>BeatFit es un prototipo.</strong> Este texto es informativo y no reemplaza una política de privacidad. Antes de un despliegue real, el responsable debe definir y publicar la política aplicable y ajustar el tratamiento a las reglas vigentes.</p>
               <p>El tratamiento de datos personales de niñas, niños y adolescentes está sujeto a requisitos adicionales. Si eres menor de edad, revisa esta información con tu madre, padre o representante legal antes de entregar datos personales.</p>
             </div>
             <button type="button" className="primary-btn terms-modal-accept" onClick={() => setTermsOpen(false)}>Entendido</button>

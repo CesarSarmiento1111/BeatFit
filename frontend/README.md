@@ -1,10 +1,11 @@
-# FitBeat Frontend
+# BeatFit Frontend
 
 Frontend en React + Vite para autenticacion contra Componente A (FastAPI).
 
 ## Lo implementado hasta ahora
 
 - Pantalla de autenticacion con 2 modos: login y registro.
+- Prueba sin registro con selección de modo y actividad, limitada a cinco canciones.
 - Validaciones en frontend:
   - Registro: `firstName`, `lastName`, `email`, `password`.
   - Login: `email`, `password`.
@@ -36,7 +37,7 @@ VITE_AUTH_API_URL=http://localhost:8000
 VITE_MUSIC_API_URL=http://localhost:8081
 ```
 
-Si no configuras `.env`, el frontend usa esos mismos valores por defecto.
+Si no configuras `.env`, el frontend usa el mismo host desde el que abriste la página. Así funciona tanto en `localhost` como desde otro equipo de la red local.
 
 3. Levanta el frontend:
 

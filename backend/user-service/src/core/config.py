@@ -25,6 +25,7 @@ class Settings(BaseSettings):
 
     # App / integration settings
     FRONTEND_APP_URL: str = "http://localhost:5173"
+    FRONTEND_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
     INTERNAL_SERVICE_TOKEN: str = ""
 
     model_config = SettingsConfigDict(

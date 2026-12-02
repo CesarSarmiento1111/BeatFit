@@ -5,7 +5,7 @@ import { useTraining } from "../context/TrainingContext";
 function TrainingPage() {
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const { setTrainingMode } = useTraining();
+  const { setTrainingMode, trainingSession } = useTraining();
 
   const modes = [
     {
@@ -23,15 +23,15 @@ function TrainingPage() {
   ];
 
   const handleSelectMode = (mode) => {
-    setTrainingMode(mode);
+    setTrainingMode(mode, trainingSession.isTrial);
     navigate("/training/select-type");
   };
 
   return (
     <main className="training-layout">
       <header className="training-header">
-        <button type="button" className="ghost-btn back-btn" onClick={() => navigate("/dashboard")}>← Atrás</button>
-        <button type="button" className="ghost-btn" onClick={logout}>Cerrar sesión</button>
+        <button type="button" className="ghost-btn back-btn" onClick={() => navigate(trainingSession.isTrial ? "/" : "/dashboard")}>← Atrás</button>
+        <button type="button" className="ghost-btn" onClick={() => trainingSession.isTrial ? navigate("/") : logout()}>{trainingSession.isTrial ? "Salir de la prueba" : "Cerrar sesión"}</button>
       </header>
       <section className="training-content">
         <div className="training-intro">
