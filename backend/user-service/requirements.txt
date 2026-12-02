@@ -1,0 +1,12 @@
+# Component A dependencies
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+psycopg2-binary
+pydantic
+pydantic-settings
+PyJWT
+requests
+python-dotenv
+cryptography

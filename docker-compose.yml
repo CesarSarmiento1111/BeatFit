@@ -1,0 +1,240 @@
+name: prototype_1
+
+services:
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: fb_users_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB} -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - component_a_network
+    restart: always
+
+  component_a:
+    build: ./backend/user-service
+    container_name: fb_users_ms
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend/user-service:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres_db:5432/${POSTGRES_DB}
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+      REDIRECT_URI: ${REDIRECT_URI}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    networks:
+      - component_a_network
+    restart: always
+
+  couchdb:
+    image: couchdb:3
+    container_name: fb_music_db
+    environment:
+      COUCHDB_SINGLE_NODE: "true"
+      COUCHDB_USER: ${COUCHDB_USER:-admin}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD:-secret}
+    ports:
+      - "5984:5984"
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5984/_up >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - component_a_network
+    restart: always
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: fb_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    networks:
+      - component_a_network
+    restart: always
+
+  event_processor_db:
+    image: postgres:15-alpine
+    container_name: fb_event_db
+    environment:
+      POSTGRES_USER: ${EVENT_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${EVENT_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${EVENT_DB_NAME:-event_processor}
+    ports:
+      - "5434:5432"
+    volumes:
+      - event_processor_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${EVENT_DB_USER:-postgres} -d ${EVENT_DB_NAME:-event_processor} -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      - component_a_network
+    restart: always
+
+  event_processor:
+    build: ./backend/event-processor
+    container_name: fb_event_processor
+    ports:
+      - "8082:8082"
+    environment:
+      EVENT_DB_URL: jdbc:postgresql://event_processor_db:5432/${EVENT_DB_NAME:-event_processor}
+      EVENT_DB_USER: ${EVENT_DB_USER:-postgres}
+      EVENT_DB_PASSWORD: ${EVENT_DB_PASSWORD:-postgres}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-guest}
+      RABBITMQ_EVENTS_EXCHANGE: ${RABBITMQ_EVENTS_EXCHANGE:-fitbeat.events}
+      EVENT_QUEUE_NAME: ${EVENT_QUEUE_NAME:-fitbeat.event-processor.q}
+      EVENT_DLQ_NAME: ${EVENT_DLQ_NAME:-fitbeat.event-processor.dlq}
+      WEEKLY_SESSIONS_GOAL: ${WEEKLY_SESSIONS_GOAL:-3}
+      EVENT_SOURCE: event-processor
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      event_processor_db:
+        condition: service_healthy
+    networks:
+      - component_a_network
+    restart: always
+
+  notification_service_db:
+    image: postgres:15-alpine
+    container_name: fb_notification_db
+    environment:
+      POSTGRES_USER: ${NOTIFICATION_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${NOTIFICATION_DB_NAME:-notification_service}
+    ports:
+      - "5435:5432"
+    volumes:
+      - notification_service_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${NOTIFICATION_DB_USER:-postgres} -d ${NOTIFICATION_DB_NAME:-notification_service} -h 127.0.0.1 -p 5432"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      - component_a_network
+    restart: always
+
+  notification_service:
+    build: ./backend/notification-service
+    container_name: fb_notification_ms
+    ports:
+      - "8083:8083"
+    environment:
+      PORT: "8083"
+      NOTIFICATION_DB_URL: postgresql://${NOTIFICATION_DB_USER:-postgres}:${NOTIFICATION_DB_PASSWORD:-postgres}@notification_service_db:5432/${NOTIFICATION_DB_NAME:-notification_service}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672/
+      RABBITMQ_EVENTS_EXCHANGE: ${RABBITMQ_EVENTS_EXCHANGE:-fitbeat.events}
+      NOTIFICATION_QUEUE_NAME: ${NOTIFICATION_QUEUE_NAME:-fitbeat.notification.q}
+      NOTIFICATION_RETRY_QUEUE_NAME: ${NOTIFICATION_RETRY_QUEUE_NAME:-fitbeat.notification.retry.q}
+      NOTIFICATION_DLQ_NAME: ${NOTIFICATION_DLQ_NAME:-fitbeat.notification.dlq}
+      NOTIFICATION_DLX_NAME: ${NOTIFICATION_DLX_NAME:-fitbeat.notification.dlx}
+      NOTIFICATION_MAX_RETRIES: ${NOTIFICATION_MAX_RETRIES:-3}
+      NOTIFICATION_RETRY_DELAY_MS: ${NOTIFICATION_RETRY_DELAY_MS:-5000}
+      USER_SERVICE_URL: http://component_a:8000
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      notification_service_db:
+        condition: service_healthy
+      component_a:
+        condition: service_started
+    networks:
+      - component_a_network
+    restart: always
+
+  music_service:
+    build: ./backend/music-service
+    container_name: fb_music_ms
+    ports:
+      - "8081:8081"
+    volumes:
+      - "${FITBEAT_MUSIC_HOST_DIR:-${USERPROFILE}/Music/FitBeat}:/music:ro"
+    environment:
+      PORT: "8081"
+      FITBEAT_MUSIC_DIR: /music
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173}
+      COUCHDB_ADDR: "${COUCHDB_USER:-admin}:${COUCHDB_PASSWORD:-secret}@couchdb:5984"
+      EVENTS_ENABLED: "true"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASS:-guest}@rabbitmq:5672/"
+      RABBITMQ_EVENTS_EXCHANGE: ${RABBITMQ_EVENTS_EXCHANGE:-fitbeat.events}
+      EVENT_SOURCE: music-service
+    depends_on:
+      couchdb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - component_a_network
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: fitbeat_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_AUTH_API_URL: http://localhost:8000
+      VITE_MUSIC_API_URL: http://localhost:8081
+      VITE_WS_API_URL: ws://localhost:8081
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - component_a
+      - music_service
+    networks:
+      - component_a_network
+    restart: always
+
+networks:
+  component_a_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  couchdb_data:
+  event_processor_data:
+  notification_service_data:

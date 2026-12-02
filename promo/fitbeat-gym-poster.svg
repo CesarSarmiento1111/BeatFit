@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="594mm" viewBox="0 0 840 1188" role="img" aria-labelledby="title description">
+  <title id="title">Afiche promocional de FitBeat para gimnasios</title>
+  <desc id="description">Afiche A2 que invita a conectar Spotify y entrenar con FitBeat.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11131b"/>
+      <stop offset=".58" stop-color="#090b10"/>
+      <stop offset="1" stop-color="#111a14"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8cf34b"/>
+      <stop offset="1" stop-color="#46bc0f"/>
+    </linearGradient>
+    <radialGradient id="green-glow">
+      <stop offset="0" stop-color="#46bc0f" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#46bc0f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="840" height="1188" fill="url(#background)"/>
+  <circle cx="595" cy="505" r="290" fill="url(#green-glow)"/>
+  <circle cx="595" cy="505" r="206" fill="none" stroke="#8cf34b" stroke-opacity=".12" stroke-width="1.5"/>
+  <circle cx="595" cy="505" r="158" fill="none" stroke="#8cf34b" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="3 12"/>
+
+  <g font-family="'Space Grotesk', Arial, sans-serif">
+    <image x="56" y="46" width="128" height="42" href="../frontend/assets/logo.png"/>
+    <text x="202" y="78" fill="#fff" font-size="29" font-weight="700" letter-spacing="2">FITBEAT</text>
+    <path d="M56 113h728" stroke="#fff" stroke-opacity=".14"/>
+
+    <rect x="56" y="146" width="270" height="34" rx="17" fill="#1c2b19"/>
+    <circle cx="76" cy="163" r="5" fill="#8cf34b"/>
+    <text x="91" y="169" fill="#b9f69b" font-size="12" font-weight="700" letter-spacing="1.8">EL RITMO DE TU ENTRENAMIENTO</text>
+
+    <text x="53" y="259" fill="#fff" font-size="58" font-weight="700" letter-spacing="-2">TÚ ENTRENAS.</text>
+    <text x="53" y="328" fill="#8cf34b" font-size="66" font-weight="700" letter-spacing="-2">FITBEAT</text>
+    <text x="53" y="397" fill="#fff" font-size="66" font-weight="700" letter-spacing="-2">PONE EL RITMO.</text>
+    <text x="57" y="445" fill="#c6cbd0" font-family="Manrope, Arial, sans-serif" font-size="19">
+      <tspan x="57" dy="0">Conecta Spotify con tu sesión y lleva la música</tspan>
+      <tspan x="57" dy="29">que te mueve a cada entrenamiento.</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(0 0)">
+    <ellipse cx="581" cy="753" rx="197" ry="27" fill="#46bc0f" opacity=".23" filter="url(#blur)"/>
+    <g fill="none" stroke="#8cf34b" stroke-linecap="round" opacity=".76">
+      <path d="M492 546c-27 28-27 72 0 100" stroke-width="4"/>
+      <path d="M463 520c-42 43-42 110 0 153" stroke-width="4" opacity=".56"/>
+      <path d="M680 546c27 28 27 72 0 100" stroke-width="4"/>
+      <path d="M709 520c42 43 42 110 0 153" stroke-width="4" opacity=".56"/>
+    </g>
+    <g transform="translate(456 437)">
+      <circle cx="128" cy="36" r="23" fill="#f3f5f2"/>
+      <path d="M107 74c11-15 35-16 47-2l32 42-41 39-48-36c-14-10-5-33 10-43z" fill="#8cf34b"/>
+      <path d="M141 148l-42 74-56 20-7-19 41-31 25-64z" fill="#eaf0e8"/>
+      <path d="M168 151l52 56 50 14-6 21-69-3-56-45z" fill="#d9e3d8"/>
+      <path d="M45 245l-30 34-32 6 5-18 25-19 28-20z" fill="#8cf34b"/>
+      <path d="M260 239l37 17 34-4-2 20-44 10-35-20z" fill="#8cf34b"/>
+      <path d="M82 116l-37 10-26 33 14 13 36-20 31-23z" fill="#dce6db"/>
+      <path d="M143 91l34-4 30 26-11 16-37-14-24-18z" fill="#f2f5ee"/>
+      <path d="M31 157l-13 15 18 13 14-12zM193 113l16 6-7 18-16-7z" fill="#46bc0f"/>
+    </g>
+    <path d="M132 726h576" stroke="#8cf34b" stroke-opacity=".3" stroke-width="2"/>
+    <g fill="#8cf34b">
+      <circle cx="173" cy="726" r="4"/>
+      <circle cx="699" cy="726" r="4"/>
+    </g>
+  </g>
+
+  <g font-family="Manrope, Arial, sans-serif">
+    <text x="57" y="789" fill="#fff" font-size="18" font-weight="700" letter-spacing=".4">ARMA TU SESIÓN EN 3 PASOS</text>
+    <g transform="translate(57 813)">
+      <circle cx="15" cy="16" r="15" fill="#23361e"/>
+      <text x="15" y="21" fill="#8cf34b" text-anchor="middle" font-size="12" font-weight="700">01</text>
+      <text x="43" y="21" fill="#dce2dc" font-size="15">Elige tu actividad</text>
+
+      <circle cx="260" cy="16" r="15" fill="#23361e"/>
+      <text x="260" y="21" fill="#8cf34b" text-anchor="middle" font-size="12" font-weight="700">02</text>
+      <text x="288" y="21" fill="#dce2dc" font-size="15">Ajusta tus preferencias</text>
+
+      <circle cx="555" cy="16" r="15" fill="#23361e"/>
+      <text x="555" y="21" fill="#8cf34b" text-anchor="middle" font-size="12" font-weight="700">03</text>
+      <text x="583" y="21" fill="#dce2dc" font-size="15">Controla la música</text>
+    </g>
+  </g>
+
+  <g transform="translate(56 889)" font-family="'Space Grotesk', Arial, sans-serif">
+    <rect width="728" height="113" rx="18" fill="url(#neon)"/>
+    <text x="364" y="49" fill="#10140e" text-anchor="middle" font-size="24" font-weight="700" letter-spacing=".5">CONECTA TU SPOTIFY</text>
+    <text x="364" y="80" fill="#10140e" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="700">Y empieza tu próximo entrenamiento con FitBeat</text>
+  </g>
+
+  <path d="M56 1043h728" stroke="#fff" stroke-opacity=".14"/>
+  <g font-family="Manrope, Arial, sans-serif">
+    <text x="56" y="1082" fill="#8cf34b" font-size="13" font-weight="700" letter-spacing="1.5">FITBEAT</text>
+    <text x="56" y="1110" fill="#89928a" font-size="12">Entrena a tu ritmo.</text>
+    <text x="784" y="1082" fill="#89928a" text-anchor="end" font-size="11">Requiere una cuenta de Spotify.</text>
+    <text x="784" y="1110" fill="#89928a" text-anchor="end" font-size="11">Música y movimiento, en una misma sesión.</text>
+  </g>
+</svg>
