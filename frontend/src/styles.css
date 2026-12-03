@@ -1361,3 +1361,30 @@ small {
   .dashboard-brand .fitbeat-logo { height: 52px; }
   .welcome-section .welcome-title { font-size: 2rem; }
 }
+
+/* Hidden prototype analytics dashboard, available at /admin. */
+.admin-layout { position: relative; z-index: 1; width: min(100% - 2rem, 1440px); margin: 0 auto; padding: 2rem 0 3rem; }
+.admin-header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
+.admin-header h1 { margin: .35rem 0; color: var(--white-pure); font-size: clamp(2rem, 5vw, 2.7rem); }
+.admin-header p, .admin-panel > p { color: var(--text-muted); font-size: .85rem; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.admin-actions select { padding: .65rem .8rem; border: 1px solid var(--border-green); border-radius: 9px; color: var(--text-light); background: #111820; font: inherit; }
+.admin-actions .ghost-btn { font-size: .78rem; padding: .65rem .8rem; }
+.admin-notice { margin-bottom: 1.2rem; padding: .8rem 1rem; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: var(--text-muted); background: rgba(255,255,255,.025); font-size: .78rem; line-height: 1.5; }
+.admin-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .85rem; }
+.admin-metric, .admin-panel { min-width: 0; padding: 1.15rem; border: 1px solid var(--border-green); border-radius: 14px; background: linear-gradient(145deg, rgba(0,255,110,.055), rgba(13,19,28,.9)); }
+.admin-metric { display: grid; gap: .4rem; }
+.admin-metric > span { color: var(--text-muted); font-size: .76rem; }
+.admin-metric > strong { color: var(--green); font: 700 1.6rem "Space Grotesk", sans-serif; }
+.admin-metric > small { color: var(--text-muted); font-size: .68rem; }
+.admin-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .85rem; margin: .85rem 0; }
+.admin-panel h2 { margin-bottom: .9rem; color: var(--white-pure); font-size: 1.05rem; }
+.admin-panel ol { display: grid; gap: .6rem; margin: 0; padding-left: 1.25rem; color: var(--green); }
+.admin-panel li, .admin-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--text-light); font-size: .8rem; }
+.admin-panel li strong, .admin-row strong { color: var(--green); }
+.admin-row { margin: .6rem 0; }
+.admin-table-scroll { overflow-x: auto; }
+.admin-table-scroll table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: .76rem; }
+.admin-table-scroll th, .admin-table-scroll td { padding: .7rem .55rem; border-bottom: 1px solid rgba(0,255,110,.1); text-align: left; }
+.admin-table-scroll th { color: var(--green); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; }
+@media (max-width: 700px) { .admin-layout { width: min(100% - 1.25rem, 1440px); padding-top: 1.25rem; } .admin-header { align-items: flex-start; flex-direction: column; } .admin-actions { width: 100%; } }

@@ -8,6 +8,7 @@ import TrainingSummaryPage from "./pages/TrainingSummaryPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useAuth } from "./context/AuthContext";
 import { TrainingProvider } from "./context/TrainingContext";
+import AdminPage from "./pages/AdminPage";
 
 function App() {
   const { isAuthenticated } = useAuth();
@@ -16,6 +17,8 @@ function App() {
   return (
     <TrainingProvider>
       <Routes>
+
+        <Route path="/admin" element={<AdminPage />} />
 
         {/* Página de login */}
         <Route

@@ -26,7 +26,7 @@ services:
   component_a:
     build: ./backend/user-service
     container_name: fb_users_ms
-    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000
     volumes:
       - ./backend/user-service:/app
     ports:

@@ -23,7 +23,7 @@ function TrainingSummaryPage() {
     <main className="training-summary-layout">
       <section className="training-summary-card">
         <div className="summary-confetti" aria-hidden="true">✦</div>
-        <span className="section-eyebrow">FITBEAT · SESIÓN FINALIZADA</span>
+        <span className="section-eyebrow">BEATFIT · SESIÓN FINALIZADA</span>
         <h1>¡Entrenamiento completado!</h1>
         <p className="summary-recognition">Buen trabajo por completar tu sesión.</p>
 

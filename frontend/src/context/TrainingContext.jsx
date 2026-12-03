@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useRef, useState } from "react"
 import { selectRandomTrackForSession } from "../utils/heartRateAdaptation";
 import { buildTrainingSummary } from "../utils/trainingSummary";
 import { createTrainingSession } from "../utils/trainingSession";
+import { getAnalyticsVisitorId, recordAnalyticsSession } from "../utils/analytics";
 
 const TrainingContext = createContext();
 
@@ -172,6 +173,17 @@ export function TrainingProvider({ children }) {
       startedAt: current.startedAt,
       durationSeconds: Math.max(0, Math.floor((endedAtMs - current.startedAtMs) / 1000)),
       heartRateSamples: current.heartRateSamples
+    });
+    const visitorId = getAnalyticsVisitorId();
+    recordAnalyticsSession({
+      userId: visitorId,
+      userLabel: `Visitante ${visitorId.slice(-4)}`,
+      trainingType: completion.trainingType,
+      trainingName: completion.trainingName,
+      mode: completion.mode,
+      durationSeconds: completion.durationSeconds,
+      heartRateSamples: current.heartRateSamples,
+      trackCount: current.playedTrackIds?.length || 0
     });
     updateSession((session) => ({ ...session, completion }));
     return completion;
